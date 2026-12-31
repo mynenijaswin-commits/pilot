@@ -1,0 +1,5 @@
+{
+  "name": "StayPilot Pilot",
+  "description": "Livelier UI experiment for StayPilot.",
+  "requestFramePermissions": ["camera"]
+}
