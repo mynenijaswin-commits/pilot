@@ -1,6 +1,8 @@
 # pilot
 
-UI experiment for StayPilot. Same app as [stayp](https://github.com/mynenijaswin-commits/stayp); this repo only changes the enhancement layer so the product feels more present without looking generated.
+UI experiment for StayPilot. Same product as [stayp](https://github.com/mynenijaswin-commits/stayp); this repo only changes the enhancement layer so the UI feels more present without looking generated.
+
+**stayp was not modified.**
 
 ## What changed
 
@@ -8,25 +10,31 @@ UI experiment for StayPilot. Same app as [stayp](https://github.com/mynenijaswin
 - Page and card motion is shorter and smaller
 - Hero uses one soft wash instead of drifting grid + dual orbs
 - Buttons get a quiet press state, not a shine sweep
-- Live clock chip + status dots only where they signal "this is current"
+- Live clock chip + status dots only where they signal “this is current”
 - Pricing ribbons stay, but glow is reduced
 
-`stayp` is untouched.
+The compiled app bundle and icons load from `stayp` via jsDelivr / raw GitHub so this repo stays small.
 
 ## Run
 
 ```bash
+git clone https://github.com/mynenijaswin-commits/pilot.git
+cd pilot
 npm install
 npm start
 ```
 
-Then open the URL the server prints.
+Open the URL printed in the terminal.
 
-## Assets
+## Optional: full local assets + API server
 
-The compiled `assets/` bundle and images are the same as stayp. Copy them from that repo if they are missing after clone:
+If you want the full `server.js` (QR, API routes) and offline assets:
 
 ```bash
-git clone https://github.com/mynenijaswin-commits/stayp.git
-cp -r stayp/assets stayp/og-card.jpg stayp/icon-*.png stayp/public pilot/
+git clone --depth 1 https://github.com/mynenijaswin-commits/stayp.git /tmp/stayp
+cp /tmp/stayp/server.js .
+cp -r /tmp/stayp/assets /tmp/stayp/public /tmp/stayp/icon-*.png /tmp/stayp/og-card.jpg .
+# then point index.html script/link tags back to ./assets/...
+npm install
+npm start
 ```
